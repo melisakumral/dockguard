@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="80" viewBox="0 0 360 80" role="img" aria-label="dockguard">
+  <rect x="8" y="52" width="60" height="16" rx="3" fill="#3d5568"/>
+  <rect x="14" y="33" width="48" height="16" rx="3" fill="#22b5c4"/>
+  <rect x="20" y="14" width="36" height="16" rx="3" fill="#f28c28"/>
+  <g stroke="rgba(0,0,0,.18)" stroke-width="2">
+    <line x1="27" y1="17" x2="27" y2="27"/><line x1="35" y1="17" x2="35" y2="27"/><line x1="43" y1="17" x2="43" y2="27"/>
+    <line x1="22" y1="36" x2="22" y2="46"/><line x1="30" y1="36" x2="30" y2="46"/><line x1="46" y1="36" x2="46" y2="46"/><line x1="54" y1="36" x2="54" y2="46"/>
+  </g>
+  <path d="M40 14 l-4 6 5 4 -4 6" fill="none" stroke="#ff4757" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="84" y="53" font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="40" font-weight="600" letter-spacing="-1" fill="#dfe8ef">dock<tspan fill="#f28c28" font-weight="700">guard</tspan></text>
+</svg>
