@@ -1,0 +1,36 @@
+# Insecure demo stack. Every secret below is fake demo data and the
+# hostnames use example.com.
+services:
+  web:
+    image: nginx:latest
+    ports:
+      - "80:80"
+      - "22:22"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./site:/usr/share/nginx/html:ro
+    environment:
+      API_TOKEN: demo-token-0000-not-a-real-secret
+      SITE_URL: https://www.example.com
+
+  db:
+    image: postgres
+    ports:
+      - 5432:5432
+    environment:
+      - POSTGRES_PASSWORD=fake-demo-password-not-real
+      - POSTGRES_USER=demo
+
+  agent:
+    image: example.com/monitor/agent:2.1
+    privileged: true
+    network_mode: host
+    pid: host
+    cap_add:
+      - SYS_ADMIN
+      - NET_ADMIN
+    security_opt:
+      - seccomp:unconfined
+    volumes:
+      - /:/host:ro
+    user: root

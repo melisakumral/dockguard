@@ -1,0 +1,15 @@
+# syntax=docker/dockerfile:1
+ARG NODE=node
+FROM ${NODE} AS deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+
+FROM deps AS build
+COPY . .
+RUN npm run build
+
+FROM nginx
+RUN apk add curl
+COPY --from=build /app/dist /usr/share/nginx/html
+USER root

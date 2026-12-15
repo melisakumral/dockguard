@@ -1,0 +1,32 @@
+# A hardened demo stack: loopback ports, no root, read-only filesystems,
+# secrets read from the environment.
+services:
+  app:
+    image: example.com/shop/app:1.8.2@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    tmpfs:
+      - /tmp
+
+  db:
+    image: postgres:18-alpine
+    user: "70:70"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: {}
