@@ -1,0 +1,9 @@
+/bin/
+/dist/
+/dockguard
+/dockguard.exe
+*.test
+*.out
+*.sarif
+coverage.*
+.DS_Store
