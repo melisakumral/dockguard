@@ -1,0 +1,20 @@
+# Local demo: the dashboard is published on the host loopback only.
+#   DOCKGUARD_TOKEN=change-me docker compose -f deploy/docker-compose.yml up --build
+# then open http://127.0.0.1:7979/?token=change-me
+services:
+  dockguard:
+    build:
+      context: ..
+    image: dockguard:local
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      DOCKGUARD_TOKEN: ${DOCKGUARD_TOKEN:?set DOCKGUARD_TOKEN}
+    ports:
+      - "127.0.0.1:7979:7979"
+    volumes:
+      # Mount your own project here; edits re-lint the dashboard live.
+      - ../testdata:/usr/share/dockguard/testdata:ro
+    restart: unless-stopped
